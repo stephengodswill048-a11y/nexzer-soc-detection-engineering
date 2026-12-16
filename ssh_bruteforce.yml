@@ -1,0 +1,46 @@
+title: SSH Failed Password Authentication
+name: ssh_failed_password
+id: 7b5d362e-5960-45da-84bc-34cf1256df31
+status: experimental
+description: Detects failed SSH password authentication attempts in Linux authentication logs.
+author: Godswill Stephen
+date: 2026-12-16
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        _raw|contains: 'Failed password'
+    condition: selection
+fields:
+    - src_ip
+falsepositives:
+    - Users entering incorrect passwords
+    - Authorized authentication testing
+level: medium
+tags:
+    - attack.credential-access
+    - attack.t1110
+---
+title: Multiple SSH Authentication Failures From One Source IP
+id: b379c849-226a-4892-b762-7f321c2258f4
+status: experimental
+description: Detects six or more failed SSH authentication attempts from one source IP within five minutes.
+author: Godswill Stephen
+date: 2026-12-16
+correlation:
+    type: event_count
+    rules:
+        - ssh_failed_password
+    group-by:
+        - src_ip
+    timespan: 5m
+    condition:
+        gte: 6
+falsepositives:
+    - Authorized password auditing
+    - Misconfigured automated authentication clients
+level: high
+tags:
+    - attack.credential-access
+    - attack.t1110
