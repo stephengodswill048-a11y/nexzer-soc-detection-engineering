@@ -1,4 +1,4 @@
-# Nexzer Academy — Week 7 SOC Detection Engineering
+# Nexzer Academy Week 7 SOC Detection Engineering
 
 ## Project Overview
 
